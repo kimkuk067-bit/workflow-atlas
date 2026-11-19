@@ -1,0 +1,12 @@
+{
+  "name": "agent-room-codex",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check server.mjs && node --check src/codex.mjs && node --check src/room.mjs && node --check src/store.mjs && node --check web/app.js"
+  }
+}

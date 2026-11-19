@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="room-token" content="ROOM_TOKEN">
+  <title>Agent Room · Codex</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div><p class="eyebrow">LOCAL WORKSPACE / GPT</p><h1>Agent Room <span>Codex</span></h1></div><div class="connection"><span id="auth">연결 확인 전</span><button id="connect">Codex 연결 확인</button></div></header>
+  <main>
+    <section class="composer panel">
+      <div class="section-head"><h2>업무 절차를 정하고, 자동으로 이어가기</h2><span class="badge">WINDOWS · WORKFLOW</span></div>
+      <p class="muted">총괄이 계획하고, 실행이 만들고, 검증이 결과를 확인합니다.</p>
+      <label for="topic">할 일과 원하는 완료 조건</label>
+      <textarea id="topic" rows="4" placeholder="예: 이번 주 업무를 정리할 HTML 체크리스트를 만들어줘. 항목 추가·완료 표시·브라우저 저장 기능이 있어야 해."></textarea>
+      <details id="workflow-editor" open><summary>업무 절차·완료 조건</summary>
+        <div class="controls"><label>저장된 업무<select id="workflow"><option value="">새 업무 설정</option></select></label><label>업무 이름<input id="workflow-name" type="text" placeholder="예: 주간 보고서"></label><button id="workflow-save">설정 저장</button></div>
+        <div class="workflow-grid"><label>업무 절차 · 한 줄에 한 단계<textarea id="procedure" rows="3" placeholder="자료 읽기&#10;보고서 작성&#10;결과 파일 저장"></textarea></label><label>완료 조건 · 한 줄에 한 조건<textarea id="acceptance" rows="3" placeholder="보고서 파일이 존재한다&#10;모든 주장에 근거가 있다"></textarea></label></div>
+        <div class="controls"><label>실패 후 추가 재시도<input id="max-retries" type="number" min="0" max="3" value="2"></label><label>재시도 대기 · 초<input id="retry-delay" type="number" min="1" max="60" value="3"></label><label class="check"><input id="repeat-safe" type="checkbox">실행 단계를 중복 없이 반복할 수 있는 업무입니다</label></div>
+        <p class="muted">기본 재시도는 실행 여부가 명확한 실패에 적용합니다. 위 항목을 켜면 도구 사용 후 실패와 검증 실패도 제한된 횟수 안에서 자동으로 다시 수행합니다. 재개 시 완료된 역할은 보존합니다.</p>
+      </details>
+      <div class="controls"><label>GPT 모델<select id="model"><option value="">연결 후 선택</option></select></label><label>추론 수준<select id="effort"><option value="medium">medium</option></select></label><button id="start" class="primary">대기열에 추가</button><button id="stop" disabled>현재 작업 중단</button><label class="upload">파일 첨부<input id="upload" type="file" multiple></label></div>
+      <p id="attachments" class="muted">첨부는 먼저 로컬 작업 폴더에 저장됩니다. 실행 시 관련 파일을 Codex가 읽습니다.</p>
+      <div class="run-strip"><span id="status">준비</span><span id="usage">토큰 0</span><span id="workspace"></span></div>
+      <p id="error" role="alert"></p>
+    </section>
+    <section class="panel"><div class="section-head"><h2>작업 대기열</h2><div class="controls"><span id="queue-status">준비</span><button id="queue-pause">대기열 일시정지</button><button id="queue-continue">대기열 계속</button></div></div><p class="muted">한 번에 하나씩 처리합니다. 일시정지는 다음 작업부터 적용하며, 현재 작업 중단은 대기열도 멈춥니다.</p><div id="queue"></div><p id="queue-error" role="alert"></p></section>
+    <section id="approvals" aria-label="사용자 확인"></section>
+    <section class="roles" aria-label="역할별 진행">
+      <article class="panel role" id="role-manager"><div class="role-head"><span class="number">01</span><h2>총괄</h2><span class="role-state">대기</span></div><p class="muted">계획 · 완료 조건</p><pre class="role-output">아직 시작하지 않았습니다.</pre></article>
+      <article class="panel role" id="role-worker"><div class="role-head"><span class="number">02</span><h2>실행</h2><span class="role-state">대기</span></div><p class="muted">파일 · 명령 · 검색 · 연결 도구</p><pre class="role-output">계획을 기다립니다.</pre></article>
+      <article class="panel role" id="role-reviewer"><div class="role-head"><span class="number">03</span><h2>검증</h2><span class="role-state">대기</span></div><p class="muted">근거 확인 · 통과 또는 수정 요청</p><pre class="role-output">실행 결과를 기다립니다.</pre></article>
+    </section>
+    <div class="bottom-grid">
+      <section class="panel"><div class="section-head"><h2>작업 기록</h2><button id="live">현재 작업</button></div><div id="events" class="events">명령·검색·도구 사용이 여기에 기록됩니다.</div></section>
+      <section class="panel"><div class="section-head"><h2>파일과 결과물</h2><button id="files-refresh">새로고침</button></div><div id="files"></div><div id="file-actions"></div><pre id="file-content"></pre><iframe id="preview" title="HTML 결과 미리보기" sandbox="allow-scripts allow-forms" hidden></iframe></section>
+    </div>
+    <details class="panel" open><summary>저장된 작업·재개</summary><button id="history-refresh">목록 확인</button><div id="history"></div><div id="recovery-actions"></div><p class="muted">중단·실패한 작업은 같은 작업 ID로 재개합니다. 프로그램을 다시 켜면 대기열은 멈춘 상태로 복원됩니다.</p></details>
+    <details class="panel"><summary>연결 기능과 데이터 흐름</summary><p>검색·MCP·플러그인·파일 작업·명령 실행·업로드 기능을 일괄 차단하지 않습니다. 현재 Codex 계정과 설정을 사용하며, 서비스별 연결·권한·승인은 그대로 적용됩니다.</p><button id="integrations">MCP·플러그인 상태 확인</button><pre id="integration-list">아직 조회하지 않았습니다.</pre><p class="muted">이 앱 자체에는 원본 제작자 수집 주소나 자동 전송 코드가 없습니다. 모델 입력은 OpenAI로, 도구 입력은 선택한 도구 제공자로 전달될 수 있습니다. 임의의 외부 서비스 업로드는 수행할 작업에 목적과 대상을 지정하세요.</p><p class="muted">ChatGPT 로그인으로 사용합니다. 별도 API 키를 요구하거나 API 키 과금으로 자동 전환하지 않습니다.</p></details>
+  </main>
+  <footer>Agent Room Codex · 로컬 시제품 · 검증 결과는 직접 확인한 근거와 함께 읽어 주세요.</footer>
+</body>
+</html>
