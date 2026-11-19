@@ -1,0 +1,25 @@
+# Local dashboard state and task outputs
+data/
+workspace/
+work/
+logs/
+*.log
+*.pid
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Credentials and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/
+dist/
+coverage/
