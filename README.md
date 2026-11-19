@@ -6,9 +6,9 @@
 
 ## 실행
 
-이 PC의 바탕화면 **Agent Room Codex** 바로가기를 연다. 바로가기는 개발 폴더의 Start.ps1을 실행하고 브라우저를 연다. 이미 서버가 실행 중이면 기존 화면을 연다. 실행 창은 최소화되며, 종료할 때 창을 열어 Ctrl+C를 누른다.
+이 PC의 바탕화면 **Agent Room Codex** 바로가기를 연다. 바로가기는 기존 설치 폴더의 Start.ps1을 실행하고 브라우저를 연다. 이미 서버가 실행 중이면 기존 화면을 연다. 실행 창은 최소화되며, 종료할 때 창을 열어 Ctrl+C를 누른다.
 
-개발 폴더: `C:\Users\1\Documents\ChatGPT\개인 업무 대시보드\agent-room-codex`
+메인 PC의 Codex 개발 폴더는 `C:\Users\1\Documents\GitHub\personal-work-dashboard`이며 작업 브랜치는 `dev/personal-work-dashboard`다.
 
 ZIP을 다른 위치에 푼 경우 해당 폴더의 **Start.cmd**를 실행한다. 화면 주소는 http://127.0.0.1:8791 이다. Node.js 22 이상을 사용하며, 없으면 이미 설치된 Codex 데스크톱 런타임의 Node.js를 찾는다. 새 패키지 설치나 계정 설정 변경은 하지 않는다. 다른 PC에는 로그인된 Codex CLI와 Node.js 또는 Codex 런타임이 필요하다.
 
