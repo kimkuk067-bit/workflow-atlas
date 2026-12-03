@@ -1,4 +1,6 @@
-# AI Workflow Atlas
+# Workflow Atlas
+
+[공개 포트폴리오](https://github.com/kimkuk067-bit/workflow-atlas)
 
 **Windows에서 여러 Codex 개발 작업의 진행을 확인하고, 기존 채팅에서 다음 작업을 이어가는 업무 흐름을 설계한 시제품입니다.**
 
